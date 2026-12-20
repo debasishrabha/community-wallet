@@ -1,0 +1,192 @@
+.reg-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 20% 15%, #dbeafe 0, transparent 45%),
+        radial-gradient(circle at 85% 85%, #e0e7ff 0, transparent 45%),
+        #f8fafc;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+}
+
+.reg-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 36px 36px 28px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+    text-align: left;
+}
+
+.reg-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.reg-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reg-card h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+    color: #0f172a;
+}
+
+.reg-subtitle {
+    margin: 0 0 28px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Field box: label and input live inside one bordered box */
+.reg-box {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 16px 8px;
+    margin-bottom: 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.reg-box:focus-within {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.reg-box label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin: 0 0 2px;
+    text-align: left;
+}
+
+.reg-box:focus-within label {
+    color: #2563eb;
+}
+
+.reg-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 4px 0;
+    height: 28px;
+    font-size: 16px;
+    color: #0f172a;
+    width: 100%;
+    min-width: 0;
+}
+
+.reg-box input::placeholder {
+    color: #a0aec0;
+}
+
+.reg-box input:disabled {
+    opacity: 0.6;
+}
+
+.reg-phone-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reg-prefix {
+    font-size: 16px;
+    font-weight: 600;
+    color: #475569;
+    padding-right: 10px;
+    border-right: 1.5px solid #e2e8f0;
+    line-height: 28px;
+}
+
+.reg-hint {
+    margin: -6px 0 20px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.reg-alert {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.reg-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.reg-success {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.reg-button {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    transition: transform 0.1s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.reg-button:hover:not(:disabled) {
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+    transform: translateY(-1px);
+}
+
+.reg-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.reg-footer {
+    margin: 24px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.reg-footer a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.reg-footer a:hover {
+    text-decoration: underline;
+}

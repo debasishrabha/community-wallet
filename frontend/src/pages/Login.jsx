@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../services/api";
 import "./Login.css";
 
@@ -35,25 +35,16 @@ function Login() {
         }
     };
 
-
     const verifyOtp = async (e) => {
         e.preventDefault();
-
-        console.log("1. Verify button clicked");
-        console.log("2. Mobile:", mobile);
-
         setError("");
         setLoading(true);
 
         try {
-            console.log("3. Sending verification request...");
-
             const response = await api.post("/auth/otp/verify", {
                 mobile,
                 otp,
             });
-
-            console.log("4. Backend response:", response.data);
 
             const token = response.data.token || response.data.accessToken;
 
@@ -62,14 +53,7 @@ function Login() {
             }
 
             localStorage.setItem("token", token);
-
-            console.log(
-                "5. JWT stored:",
-                Boolean(localStorage.getItem("token"))
-            );
-
             window.location.href = "/dashboard";
-
         } catch (err) {
             console.error("LOGIN ERROR:", err);
 
@@ -82,7 +66,6 @@ function Login() {
             setLoading(false);
         }
     };
-
 
     return (
         <main className="login-page">
@@ -99,14 +82,16 @@ function Login() {
 
                 {!otpSent ? (
                     <form onSubmit={requestOtp}>
-                        <label htmlFor="mobile">Mobile number</label>
+                        <label htmlFor="login-mobile">Mobile number</label>
 
                         <input
                             id="login-mobile"
                             type="tel"
                             placeholder="Enter 10-digit mobile number"
                             value={mobile}
-                            onChange={(e) => setMobile(e.target.value)}
+                            onChange={(e) =>
+                                setMobile(e.target.value.replace(/\D/g, ""))
+                            }
                             maxLength={10}
                             required
                         />
@@ -114,10 +99,14 @@ function Login() {
                         <button id="login-submit" disabled={loading}>
                             {loading ? "Sending..." : "Get OTP"}
                         </button>
+
+                        <p className="login-register-link">
+                            New here? <Link to="/register">Register</Link>
+                        </p>
                     </form>
                 ) : (
                     <form onSubmit={verifyOtp}>
-                        <label htmlFor="otp">Enter OTP</label>
+                        <label htmlFor="login-otp">Enter OTP</label>
 
                         <input
                             id="login-otp"
@@ -149,7 +138,15 @@ function Login() {
                 )}
 
                 {message && <p className="success-message">{message}</p>}
-                {error && <p className="error-message">{error}</p>}
+
+                {error && (
+                    <p className="error-message">
+                        {error}{" "}
+                        {error === "Register first" && (
+                            <Link to="/register">Register now</Link>
+                        )}
+                    </p>
+                )}
 
                 <p className="login-footer">
                     Secure access to your community wallet.
