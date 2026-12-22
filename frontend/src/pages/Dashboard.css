@@ -16,7 +16,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    /* space between the two buttons */
     border-bottom: 1px solid #e8ebf0;
 }
 
@@ -28,7 +27,7 @@
     font-weight: 700;
     font-size: 18px;
     margin-right: auto;
-    /* pushes both buttons to the right */
+  
 }
 
 .dashboard-logo {
@@ -44,7 +43,6 @@
 
 .logout-button {
     order: 1;
-    /* keeps Logout last */
     background: white;
     color: #dc2626;
     border: 1px solid #fecaca;
@@ -141,7 +139,7 @@
     border-top: 4px solid #f59e0b;
 }
 
-/* Transfer section */
+
 
 .transfer-section {
     background: white;
