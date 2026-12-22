@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
@@ -25,9 +26,14 @@ function Login() {
             setLoading(true);
 
             await api.post("/auth/otp/request", { mobile });
+            const response = await api.post("/auth/otp/request", { mobile });
 
             setOtpSent(true);
-            setMessage("OTP sent successfully.");
+            setMessage(
+                response.data.developmentOtp
+                    ? `Dev OTP: ${response.data.developmentOtp}`
+                    : "OTP sent successfully."
+            );
         } catch (err) {
             setError(err.response?.data?.message || "Unable to send OTP.");
         } finally {

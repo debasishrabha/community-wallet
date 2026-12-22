@@ -15,9 +15,11 @@
     background: white;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 12px;
+    /* space between the two buttons */
     border-bottom: 1px solid #e8ebf0;
 }
+
 
 .dashboard-brand {
     display: flex;
@@ -25,6 +27,8 @@
     gap: 12px;
     font-weight: 700;
     font-size: 18px;
+    margin-right: auto;
+    /* pushes both buttons to the right */
 }
 
 .dashboard-logo {
@@ -37,7 +41,10 @@
     border-radius: 12px;
 }
 
+
 .logout-button {
+    order: 1;
+    /* keeps Logout last */
     background: white;
     color: #dc2626;
     border: 1px solid #fecaca;
